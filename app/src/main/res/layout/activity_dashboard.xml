@@ -6,7 +6,6 @@
     android:orientation="vertical"
     android:background="@android:color/white">
 
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="90dp"
@@ -17,26 +16,30 @@
 
         <TextView
             android:id="@+id/tvUser"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:layout_weight="1"
-            android:text="Hi User!"
             android:textColor="@android:color/white"
             android:textSize="20sp"
             android:textStyle="bold" />
 
-        <ImageView
+
+        <ImageButton
             android:id="@+id/iconNotification"
             android:layout_width="28dp"
             android:layout_height="28dp"
+            android:background="@android:color/transparent"
             android:src="@drawable/notif"
             android:tint="@android:color/white"
+            android:contentDescription="Notifications"
             android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"/>
+            android:layout_centerVertical="true"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            android:padding="0dp" />
 
 
     </LinearLayout>
-
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -51,7 +54,7 @@
             android:layout_width="120dp"
             android:layout_height="120dp"
             android:src="@drawable/ic"
-            android:layout_marginBottom="40dp"/>
+            android:layout_marginBottom="40dp" />
 
         <Button
             android:id="@+id/btnSearch"
@@ -65,7 +68,6 @@
             android:textSize="15sp"
             android:textStyle="bold" />
     </LinearLayout>
-
 
     <LinearLayout
         android:id="@+id/bottomNavigation"
@@ -91,7 +93,7 @@
                 android:src="@drawable/dashboard"
                 android:contentDescription="Dashboard"
                 android:scaleType="fitCenter"
-                android:tint="#6D3B00"/>
+                android:tint="#6D3B00" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -116,7 +118,7 @@
                 android:background="@android:color/transparent"
                 android:src="@drawable/usage"
                 android:contentDescription="Usage"
-                android:scaleType="fitCenter"/>
+                android:scaleType="fitCenter" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -141,7 +143,7 @@
                 android:background="@android:color/transparent"
                 android:src="@drawable/history"
                 android:contentDescription="History"
-                android:scaleType="fitCenter"/>
+                android:scaleType="fitCenter" />
 
             <TextView
                 android:layout_width="wrap_content"

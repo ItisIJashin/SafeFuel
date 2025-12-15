@@ -1,10 +1,13 @@
-package com.example.safefuel
+package com.example.safefuel.ui.usage
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageButton
-import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
+import com.example.safefuel.R
+import com.example.safefuel.ui.dashboard.DashboardActivity
+import com.example.safefuel.ui.history.HistoryActivity
+import com.example.safefuel.ui.notifications.Notifications
 
 class UsageActivity : AppCompatActivity() {
 
@@ -16,10 +19,10 @@ class UsageActivity : AppCompatActivity() {
         val btnUsage = findViewById<ImageButton>(R.id.btnUsage)
         val btnHistory = findViewById<ImageButton>(R.id.btnHistory)
 
-        val ivNotification = findViewById<ImageView>(R.id.ivNotification)
+        val notificationIcon = findViewById<ImageButton>(R.id.notificationIcon)
 
         btnDashboard.setOnClickListener {
-            startActivity(Intent(this, Dashboard::class.java))
+            startActivity(Intent(this, DashboardActivity::class.java))
             finish()
         }
 
@@ -31,7 +34,8 @@ class UsageActivity : AppCompatActivity() {
             finish()
         }
 
-        ivNotification.setOnClickListener {
+        notificationIcon.setOnClickListener {
+            startActivity(Intent(this, Notifications::class.java))
         }
     }
 }

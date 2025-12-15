@@ -13,28 +13,34 @@
         android:theme="@style/Theme.SafeFuel"
         tools:targetApi="31">
         <activity
-            android:name=".HistoryActivity"
+            android:name=".ui.forgotpassword.ForgotPasswordActivity"
             android:exported="false" />
         <activity
-            android:name=".UsageActivity"
+            android:name=".ui.notifications.Notifications"
             android:exported="false" />
         <activity
-            android:name=".Sensor1Activity"
+            android:name=".ui.history.HistoryActivity"
             android:exported="false" />
         <activity
-            android:name=".SensordeviceActivity"
+            android:name=".ui.usage.UsageActivity"
             android:exported="false" />
         <activity
-            android:name=".RegisterActivity"
+            android:name=".ui.sensor1.Sensor1Activity"
             android:exported="false" />
         <activity
-            android:name=".Devices"
+            android:name=".ui.sensordevice.SensordeviceActivity"
             android:exported="false" />
         <activity
-            android:name=".Dashboard"
+            android:name=".ui.register.RegisterActivity"
             android:exported="false" />
         <activity
-            android:name=".LoginActivity"
+            android:name=".ui.devices.Devices"
+            android:exported="false" />
+        <activity
+            android:name=".ui.dashboard.DashboardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.login.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

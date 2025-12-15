@@ -23,15 +23,19 @@
             android:layout_alignParentStart="true"
             android:layout_marginStart="4dp" />
 
-        <ImageView
-            android:id="@+id/ivNotification"
+        <ImageButton
+            android:id="@+id/notificationIcon"
             android:layout_width="24dp"
             android:layout_height="24dp"
+            android:src="@drawable/notif"
+            android:tint="#FFFFFF"
+            android:background="@android:color/transparent"
+            android:contentDescription="Notifications"
             android:layout_centerVertical="true"
             android:layout_alignParentEnd="true"
-            android:src="@drawable/notif"
-            android:tint="@android:color/white"
-            android:contentDescription="Notification" />
+            android:padding="0dp"
+            android:scaleType="fitCenter" />
+
     </RelativeLayout>
 
 

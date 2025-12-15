@@ -6,33 +6,31 @@
     android:layout_height="match_parent"
     android:background="#F3F3F3"
     android:orientation="vertical"
-    tools:context=".SensordeviceActivity">
+    tools:context=".ui.sensordevice.SensordeviceActivity">
 
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#F57C00"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
         android:padding="20dp">
 
-        <TextView
-            android:id="@+id/HiUser1"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Hi ban!"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:textSize="22sp" />
-
-        <ImageView
+        <ImageButton
             android:id="@+id/notificationIcon"
             android:layout_width="24dp"
             android:layout_height="24dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
             android:src="@drawable/notif"
-            android:tint="#FFFFFF" />
-    </LinearLayout>
+            android:tint="#FFFFFF"
+            android:background="@android:color/transparent"
+            android:padding="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="Notifications" />
+
+
+    </RelativeLayout>
 
     <RelativeLayout
         android:layout_width="match_parent"

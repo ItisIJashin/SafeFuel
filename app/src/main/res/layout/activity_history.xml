@@ -32,7 +32,13 @@
             android:layout_alignParentEnd="true"
             android:src="@drawable/notif"
             android:tint="@android:color/white"
-            android:contentDescription="Notification" />
+            android:contentDescription="Notification"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="0dp"
+            android:background="@android:color/transparent"
+            android:foreground="?attr/selectableItemBackgroundBorderless" />
+
     </RelativeLayout>
 
     <LinearLayout
