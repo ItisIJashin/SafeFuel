@@ -7,7 +7,6 @@
     android:padding="32dp"
     android:gravity="center_horizontal">
 
-    <!-- Title -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -18,7 +17,6 @@
         android:layout_marginTop="60dp"
         android:layout_marginBottom="40dp" />
 
-    <!-- Username -->
     <EditText
         android:id="@+id/Username"
         android:layout_width="match_parent"
@@ -31,7 +29,6 @@
         android:textColorHint="#888888"
         android:layout_marginBottom="20dp" />
 
-    <!-- Email -->
     <EditText
         android:id="@+id/Email"
         android:layout_width="match_parent"
@@ -44,7 +41,6 @@
         android:textColorHint="#888888"
         android:layout_marginBottom="20dp" />
 
-    <!-- Password -->
     <EditText
         android:id="@+id/Password"
         android:layout_width="match_parent"
@@ -58,7 +54,6 @@
         android:textColorHint="#888888"
         android:layout_marginBottom="20dp" />
 
-    <!-- Confirm Password -->
     <EditText
         android:id="@+id/ConfirmPassword"
         android:layout_width="match_parent"
@@ -72,7 +67,6 @@
         android:textColorHint="#888888"
         android:layout_marginBottom="30dp" />
 
-    <!-- Register Button -->
     <Button
         android:id="@+id/btnRegister"
         android:layout_width="match_parent"

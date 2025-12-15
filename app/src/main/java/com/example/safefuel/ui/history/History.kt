@@ -1,10 +1,13 @@
-package com.example.safefuel
+package com.example.safefuel.ui.history
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.safefuel.R
+import com.example.safefuel.ui.usage.UsageActivity
+import com.example.safefuel.ui.dashboard.DashboardActivity
+import com.example.safefuel.ui.notifications.Notifications
 
 class HistoryActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,11 +20,11 @@ class HistoryActivity : AppCompatActivity() {
         val notif = findViewById<ImageView>(R.id.ivNotification)
 
         notif.setOnClickListener {
-            Toast.makeText(this, "No new notifications", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, Notifications::class.java))
         }
 
         navDashboard.setOnClickListener {
-            val intent = Intent(this, Dashboard::class.java)
+            val intent = Intent(this, DashboardActivity::class.java)
             startActivity(intent)
             overridePendingTransition(0, 0)
         }
@@ -33,7 +36,6 @@ class HistoryActivity : AppCompatActivity() {
         }
 
         navHistory.setOnClickListener {
-            // Already on HistoryActivity, so do nothing
         }
     }
 }
