@@ -14,13 +14,13 @@ import com.example.safefuel.ui.register.RegisterActivity
 
 class LoginActivity : AppCompatActivity(), LoginContract.View {
 
-    private lateinit var presenter: LoginContract.Presenter
+    private val presenter: LoginContract.Presenter by lazy {
+        LoginPresenter(AuthRepository(this))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
-
-        presenter = LoginPresenter(this, AuthRepository(this))
 
         val etEmail = findViewById<EditText>(R.id.etEmail)
         val etPassword = findViewById<EditText>(R.id.etPassword)
@@ -28,29 +28,50 @@ class LoginActivity : AppCompatActivity(), LoginContract.View {
         val btnRegister = findViewById<Button>(R.id.btnRegister)
         val btnForgotPassword = findViewById<Button>(R.id.btnForgotPassword)
 
+        presenter.attach(this)
+
+        btnRegister.setOnClickListener {
+            presenter.onRegisterClicked()
+        }
+
+        btnForgotPassword.setOnClickListener {
+            presenter.onForgotPasswordClicked()
+        }
+
         btnLogin.setOnClickListener {
             val email = etEmail.text.toString().trim()
             val password = etPassword.text.toString().trim()
 
-            presenter.login(email, password)
-        }
-
-        btnRegister.setOnClickListener {
-            startActivity(Intent(this, RegisterActivity::class.java))
-        }
-
-        btnForgotPassword.setOnClickListener {
-            startActivity(Intent(this, ForgotPasswordActivity::class.java))
+            presenter.login(
+                email = email,
+                password = password
+            )
         }
     }
 
     override fun showLoginSuccess() {
         Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
-        startActivity(Intent(this, DashboardActivity::class.java))
-        finish()
     }
 
     override fun showLoginError(message: String) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+
+    override fun navigateToDashboard() {
+        startActivity(Intent(this, DashboardActivity::class.java))
+        finish()
+    }
+
+    override fun navigateToRegister() {
+        startActivity(Intent(this, RegisterActivity::class.java))
+    }
+
+    override fun navigateToForgotPassword() {
+        startActivity(Intent(this, ForgotPasswordActivity::class.java))
+    }
+
+    override fun onDestroy() {
+        presenter.detach()
+        super.onDestroy()
     }
 }

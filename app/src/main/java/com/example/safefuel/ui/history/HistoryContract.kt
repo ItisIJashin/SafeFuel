@@ -1,13 +1,22 @@
 package com.example.safefuel.ui.history
 
 interface HistoryContract {
+
     interface View {
-        fun showHistory(list: List<Map<String, Any>>)
-        fun showEmptyState()
     }
 
     interface Presenter {
-        fun loadHistory()
-        fun addHistory(day: Int, duration: String, usage: Double)
+        fun loadHistory(
+            onSuccess: (List<Map<String, Any>>) -> Unit,
+            onEmpty: () -> Unit
+        )
+
+        fun addHistory(
+            day: Int,
+            duration: String,
+            usage: Double,
+            onSaved: () -> Unit,
+            onSaveError: () -> Unit
+        )
     }
 }

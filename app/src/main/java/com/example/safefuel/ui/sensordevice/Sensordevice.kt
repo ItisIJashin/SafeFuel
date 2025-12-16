@@ -14,7 +14,7 @@ import com.example.safefuel.ui.usage.UsageActivity
 import com.example.safefuel.ui.devices.Devices
 import com.example.safefuel.ui.sensor1.Sensor1Activity
 
-class SensordeviceActivity : AppCompatActivity(), SensordeviceContract.View {
+class SensordeviceActivity : AppCompatActivity() {
 
     private lateinit var presenter: SensordevicePresenter
     private lateinit var tvFuelType: TextView
@@ -24,7 +24,7 @@ class SensordeviceActivity : AppCompatActivity(), SensordeviceContract.View {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sensordevice)
 
-        presenter = SensordevicePresenter(this, this)
+        presenter = SensordevicePresenter(this)
 
         val btnSensorCard = findViewById<LinearLayout>(R.id.btnSensorCard)
         val btnDisconnect = findViewById<ImageButton>(R.id.ivExit)
@@ -33,19 +33,35 @@ class SensordeviceActivity : AppCompatActivity(), SensordeviceContract.View {
         tvFuelType = findViewById(R.id.tvFuelType)
         tvModify = findViewById(R.id.tvModify)
 
-        btnSensorCard.setOnClickListener {
-            startActivity(Intent(this, Sensor1Activity::class.java))
+        val onInfoLoadedHandler: (fuelType: String, modifyText: String) -> Unit = { fuelType, modifyText ->
+
+            tvFuelType.text = fuelType
+            tvModify.text = modifyText
+        }
+
+        presenter.loadSensorInfo(onInfoLoadedHandler)
+
+        val onSuccessHandler: (message: String) -> Unit = { message ->
+            Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+        }
+
+        val onNavigateHandler: () -> Unit = {
+            startActivity(Intent(this, Devices::class.java))
+            finish()
         }
 
         btnDisconnect.setOnClickListener {
-            showDisconnectDialog()
+            showDisconnectDialog(onSuccessHandler, onNavigateHandler)
+        }
+
+        btnSensorCard.setOnClickListener {
+            startActivity(Intent(this, Sensor1Activity::class.java))
         }
 
         notifIcon.setOnClickListener {
             startActivity(Intent(this, Notifications::class.java))
         }
 
-        // bottom navigation
         findViewById<ImageButton>(R.id.btnDashboard).setOnClickListener {
             startActivity(Intent(this, DashboardActivity::class.java))
             overridePendingTransition(0, 0)
@@ -63,32 +79,16 @@ class SensordeviceActivity : AppCompatActivity(), SensordeviceContract.View {
             overridePendingTransition(0, 0)
             finish()
         }
-
-        presenter.loadSensorInfo()
     }
 
-    private fun showDisconnectDialog() {
+    private fun showDisconnectDialog(onSuccess: (String) -> Unit, onNavigate: () -> Unit) {
         AlertDialog.Builder(this)
             .setTitle("Disconnect Device")
             .setMessage("Are you sure you want to disconnect this device?")
             .setPositiveButton("Yes") { _, _ ->
-                presenter.disconnectDevice()
+                presenter.disconnectDevice(onSuccess, onNavigate)
             }
             .setNegativeButton("No") { dialog, _ -> dialog.dismiss() }
             .show()
-    }
-
-    override fun showSensorInfo(fuelType: String, modifyText: String) {
-        tvFuelType.text = fuelType
-        tvModify.text = modifyText
-    }
-
-    override fun showMessage(message: String) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-    }
-
-    override fun navigateToDevices() {
-        startActivity(Intent(this, Devices::class.java))
-        finish()
     }
 }

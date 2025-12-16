@@ -3,21 +3,33 @@ package com.example.safefuel.ui.notifications
 import com.example.safefuel.data.repository.AuthRepository
 
 class NotificationsPresenter(
-    private val view: NotificationsContract.View,
     private val repository: AuthRepository
 ) : NotificationsContract.Presenter {
 
-    override fun loadNotifications() {
+    override fun loadNotifications(onSuccess: (List<Map<String, Any>>) -> Unit, onEmpty: () -> Unit) {
         val list = repository.getNotifications()
+
         if (list.isEmpty()) {
-            view.showEmptyState()
+            onEmpty.invoke()
         } else {
-            view.showNotifications(list.reversed()) // newest first
+            onSuccess.invoke(list.reversed())
         }
     }
 
-    override fun addNotification(title: String, message: String) {
-        repository.saveNotification(title, message)
-        loadNotifications()
+    override fun addNotification(
+        title: String,
+        message: String,
+        onSaved: () -> Unit,
+        onSaveError: () -> Unit
+    ) {
+        try {
+            repository.saveNotification(title, message)
+
+            onSaved.invoke()
+
+
+        } catch (e: Exception) {
+            onSaveError.invoke()
+        }
     }
 }

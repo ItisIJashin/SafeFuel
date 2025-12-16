@@ -1,36 +1,54 @@
 package com.example.safefuel.ui.forgotpassword
 
 import com.example.safefuel.data.repository.AuthRepository
+import java.lang.ref.WeakReference
 
 class ForgotPassPresenter(
-    private val view: ForgotPassContract.View,
     private val repository: AuthRepository
 ) : ForgotPassContract.Presenter {
 
-    override fun resetPassword(loginInput: String, newPassword: String, confirmPassword: String) {
+    private var viewRef: WeakReference<ForgotPassContract.View>? = null
+
+    override fun attach(view: ForgotPassContract.View) {
+        viewRef = WeakReference(view)
+    }
+
+    override fun detach() {
+        viewRef?.clear()
+        viewRef = null
+    }
+
+    private fun view(): ForgotPassContract.View? = viewRef?.get()
+
+    override fun resetPassword(
+        loginInput: String,
+        newPassword: String,
+        confirmPassword: String
+    ) {
 
         if (loginInput.isEmpty() || newPassword.isEmpty() || confirmPassword.isEmpty()) {
-            view.showError("All fields are required.")
+            view()?.showResetError("All fields are required.")
             return
         }
 
         if (!repository.userExists(loginInput)) {
-            view.showError("User not found.")
+            view()?.showResetError("User not found.")
             return
         }
 
         if (newPassword.length < 6) {
-            view.showError("Password must be at least 6 characters.")
+            view()?.showResetError("Password must be at least 6 characters.")
             return
         }
 
         if (newPassword != confirmPassword) {
-            view.showError("Passwords do not match.")
+            view()?.showResetError("Passwords do not match.")
             return
         }
 
         repository.updatePassword(loginInput, newPassword)
 
-        view.showSuccess("Password reset successful!")
+        view()?.showResetSuccess("Password reset successful!")
+        view()?.navigateToLogin()
     }
 }

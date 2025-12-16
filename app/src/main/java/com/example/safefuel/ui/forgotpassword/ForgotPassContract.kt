@@ -3,11 +3,19 @@ package com.example.safefuel.ui.forgotpassword
 interface ForgotPassContract {
 
     interface View {
-        fun showSuccess(message: String)
-        fun showError(message: String)
+        fun showResetSuccess(message: String)
+        fun showResetError(message: String)
+        fun navigateToLogin()
     }
 
     interface Presenter {
-        fun resetPassword(loginInput: String, newPassword: String, confirmPassword: String)
+        fun attach(view: View)
+        fun detach()
+
+        fun resetPassword(
+            loginInput: String,
+            newPassword: String,
+            confirmPassword: String
+        )
     }
 }

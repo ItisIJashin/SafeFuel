@@ -1,13 +1,21 @@
 package com.example.safefuel.ui.notifications
 
 interface NotificationsContract {
+
     interface View {
-        fun showNotifications(list: List<Map<String, Any>>)
-        fun showEmptyState()
     }
 
     interface Presenter {
-        fun loadNotifications()
-        fun addNotification(title: String, message: String)
+        fun loadNotifications(
+            onSuccess: (List<Map<String, Any>>) -> Unit,
+            onEmpty: () -> Unit
+        )
+
+        fun addNotification(
+            title: String,
+            message: String,
+            onSaved: () -> Unit,
+            onSaveError: () -> Unit
+        )
     }
 }

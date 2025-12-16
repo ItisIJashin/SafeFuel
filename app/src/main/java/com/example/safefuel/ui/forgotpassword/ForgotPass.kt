@@ -10,51 +10,70 @@ import com.example.safefuel.R
 import com.example.safefuel.data.repository.AuthRepository
 import com.example.safefuel.ui.login.LoginActivity
 
-class ForgotPasswordActivity : AppCompatActivity() {
+class ForgotPasswordActivity : AppCompatActivity(), ForgotPassContract.View {
 
-    private lateinit var repository: AuthRepository
+    private val presenter: ForgotPassContract.Presenter by lazy {
+        ForgotPassPresenter(AuthRepository(this))
+    }
+
+    private lateinit var etEmail: EditText
+    private lateinit var etNewPassword: EditText
+    private lateinit var etConPassword: EditText
+    private lateinit var btnSave: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_forgot_pass)
 
-        repository = AuthRepository(this)
+        etEmail = findViewById(R.id.etEmail)
+        etNewPassword = findViewById(R.id.etNewPassword)
+        etConPassword = findViewById<EditText>(R.id.etConPassword)
+        btnSave = findViewById(R.id.btnLogin)
 
-        val etEmail = findViewById<EditText>(R.id.etEmail)
-        val etNewPassword = findViewById<EditText>(R.id.etNewPassword)
-        val etConPassword = findViewById<EditText>(R.id.etConPassword)
-        val btnSave = findViewById<Button>(R.id.btnLogin)
+        presenter.attach(this)
 
         btnSave.setOnClickListener {
             val emailOrUsername = etEmail.text.toString().trim()
             val newPass = etNewPassword.text.toString().trim()
             val conPass = etConPassword.text.toString().trim()
 
-            if (emailOrUsername.isEmpty() || newPass.isEmpty() || conPass.isEmpty()) {
-                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            if (newPass != conPass) {
-                Toast.makeText(this, "Passwords do not match!", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            if (!repository.userExists(emailOrUsername)) {
-                Toast.makeText(this, "User not found!", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            // Update password using repository
-            repository.updatePassword(emailOrUsername, newPass)
-            Toast.makeText(this, "Password Updated Successfully!", Toast.LENGTH_SHORT).show()
-
-            if (repository.login(emailOrUsername, newPass)) {
-                Toast.makeText(this, "You can now login!", Toast.LENGTH_SHORT).show()
-            }
-
-            startActivity(Intent(this, LoginActivity::class.java))
-            finish()
+            presenter.resetPassword(
+                loginInput = emailOrUsername,
+                newPassword = newPass,
+                confirmPassword = conPass
+            )
         }
+    }
+
+    override fun showResetSuccess(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "You can now login!", Toast.LENGTH_SHORT).show()
+    }
+
+    override fun showResetError(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+
+        etEmail.error = null
+        etNewPassword.error = null
+        etConPassword.error = null
+
+        when {
+            message.contains("All fields") -> {
+            }
+
+            message.contains("Passwords do not match") -> etConPassword.error = message
+
+            else -> etEmail.error = message
+        }
+    }
+
+    override fun navigateToLogin() {
+        startActivity(Intent(this, LoginActivity::class.java))
+        finish()
+    }
+
+    override fun onDestroy() {
+        presenter.detach()
+        super.onDestroy()
     }
 }

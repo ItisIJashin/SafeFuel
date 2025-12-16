@@ -4,10 +4,19 @@ interface RegisterContract {
 
     interface View {
         fun showRegistrationSuccess()
-        fun showRegistrationError(message: String)
+        fun showRegistrationError(message: String, clearPasswords: Boolean)
+        fun closeScreen()
     }
 
     interface Presenter {
-        fun register(username: String, email: String, password: String, confirmPassword: String)
+        fun attach(view: View)
+        fun detach()
+
+        fun register(
+            username: String,
+            email: String,
+            password: String,
+            confirmPassword: String
+        )
     }
 }

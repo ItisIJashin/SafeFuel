@@ -10,9 +10,9 @@ import com.example.safefuel.ui.dashboard.DashboardActivity
 import com.example.safefuel.ui.history.HistoryActivity
 import com.example.safefuel.ui.usage.UsageActivity
 
-class Sensor1Activity : AppCompatActivity(), Sensor1Contract.View {
+class Sensor1Activity : AppCompatActivity() {
 
-    private lateinit var presenter: Sensor1Presenter
+    private lateinit var presenter: Sensor1Contract.Presenter
     private lateinit var spinnerMedium: Spinner
     private lateinit var spinnerTankType: Spinner
     private lateinit var etVolume: EditText
@@ -22,7 +22,7 @@ class Sensor1Activity : AppCompatActivity(), Sensor1Contract.View {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sensor1)
 
-        presenter = Sensor1Presenter(this, this)
+        presenter = Sensor1Presenter(this)
 
         spinnerMedium = findViewById(R.id.spinnerMedium)
         spinnerTankType = findViewById(R.id.spinnerTankType)
@@ -34,16 +34,43 @@ class Sensor1Activity : AppCompatActivity(), Sensor1Contract.View {
         val mediumOptions = arrayOf("Petron Gasul", "Solane Gas", "Seagass", "PRYCEGASS")
         val tankTypeOptions = arrayOf("Gas Cylinder Gross Weight", "Gas Cylinder 5kg", "Gas Cylinder 10kg", "Gas Cylinder 15kg")
 
-        spinnerMedium.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, mediumOptions)
-        spinnerTankType.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, tankTypeOptions)
+        val mediumAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, mediumOptions)
+        val tankTypeAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, tankTypeOptions)
 
-        presenter.loadSavedData()
+        spinnerMedium.adapter = mediumAdapter
+        spinnerTankType.adapter = tankTypeAdapter
+
+        val onDataLoadedHandler: (medium: String?, tankType: String?, volume: String?) -> Unit = { medium, tankType, volume ->
+
+            val mediumPos = mediumAdapter.getPosition(medium ?: "")
+            val tankTypePos = tankTypeAdapter.getPosition(tankType ?: "")
+            if (mediumPos >= 0) spinnerMedium.setSelection(mediumPos)
+            if (tankTypePos >= 0) spinnerTankType.setSelection(tankTypePos)
+            etVolume.setText(volume ?: "")
+        }
+
+        presenter.loadSavedData(onDataLoadedHandler)
 
         btnSave.setOnClickListener {
             val medium = spinnerMedium.selectedItem.toString()
             val tankType = spinnerTankType.selectedItem.toString()
             val volume = etVolume.text.toString()
-            presenter.saveSensorData(medium, tankType, volume)
+
+            val onSuccessHandler: (message: String) -> Unit = { message ->
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            }
+
+            val onCloseHandler: () -> Unit = {
+                finish()
+            }
+
+            presenter.saveSensorData(
+                medium = medium,
+                tankType = tankType,
+                volume = volume,
+                onSuccess = onSuccessHandler,
+                onClose = onCloseHandler
+            )
         }
 
         btnBack.setOnClickListener { finish() }
@@ -63,21 +90,5 @@ class Sensor1Activity : AppCompatActivity(), Sensor1Contract.View {
             overridePendingTransition(0, 0)
             finish()
         }
-    }
-
-    override fun showSavedData(medium: String?, tankType: String?, volume: String?) {
-        val mediumPos = (spinnerMedium.adapter as ArrayAdapter<String>).getPosition(medium ?: "")
-        val tankTypePos = (spinnerTankType.adapter as ArrayAdapter<String>).getPosition(tankType ?: "")
-        if (mediumPos >= 0) spinnerMedium.setSelection(mediumPos)
-        if (tankTypePos >= 0) spinnerTankType.setSelection(tankTypePos)
-        etVolume.setText(volume ?: "")
-    }
-
-    override fun showMessage(message: String) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-    }
-
-    override fun close() {
-        finish()
     }
 }

@@ -5,12 +5,13 @@ import com.example.safefuel.data.repository.AuthRepository
 
 class SensordevicePresenter(
     private val context: Context,
-    private val view: SensordeviceContract.View
 ) : SensordeviceContract.Presenter {
 
     private val authRepository = AuthRepository(context)
 
-    override fun loadSensorInfo() {
+    override fun loadSensorInfo(
+        onInfoLoaded: (fuelType: String, modifyText: String) -> Unit
+    ) {
         val sharedPref = context.getSharedPreferences("SensorPrefs", Context.MODE_PRIVATE)
         val fuelType = sharedPref.getString("fuelType", "LPG") ?: "LPG"
         val location = sharedPref.getString("location", "")
@@ -22,12 +23,16 @@ class SensordevicePresenter(
             "(Please modify)"
         }
 
-        view.showSensorInfo(fuelType, modifyText)
+        onInfoLoaded.invoke(fuelType, modifyText)
     }
 
-    override fun disconnectDevice() {
+    override fun disconnectDevice(
+        onSuccess: (message: String) -> Unit,
+        onNavigate: () -> Unit
+    ) {
         authRepository.saveHistory(day = 25, duration = "2 hrs", usage = 2.3)
-        view.showMessage("Device disconnected and saved to history")
-        view.navigateToDevices()
+
+        onSuccess.invoke("Device disconnected and saved to history")
+        onNavigate.invoke()
     }
 }

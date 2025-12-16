@@ -10,36 +10,55 @@ import com.example.safefuel.data.repository.AuthRepository
 
 class RegisterActivity : AppCompatActivity(), RegisterContract.View {
 
-    private lateinit var presenter: RegisterContract.Presenter
+    private val presenter: RegisterContract.Presenter by lazy {
+        RegisterPresenter(AuthRepository(this))
+    }
+
+    private lateinit var etPassword: EditText
+    private lateinit var etConfirmPassword: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
 
-        presenter = RegisterPresenter(this, AuthRepository(this))
-
         val etUsername = findViewById<EditText>(R.id.Username)
         val etEmail = findViewById<EditText>(R.id.Email)
-        val etPassword = findViewById<EditText>(R.id.Password)
-        val etConfirmPassword = findViewById<EditText>(R.id.ConfirmPassword)
+        etPassword = findViewById(R.id.Password)
+        etConfirmPassword = findViewById(R.id.ConfirmPassword)
         val btnRegister = findViewById<Button>(R.id.btnRegister)
+
+        presenter.attach(this)
 
         btnRegister.setOnClickListener {
             presenter.register(
-                etUsername.text.toString().trim(),
-                etEmail.text.toString().trim(),
-                etPassword.text.toString().trim(),
-                etConfirmPassword.text.toString().trim()
+                username = etUsername.text.toString().trim(),
+                email = etEmail.text.toString().trim(),
+                password = etPassword.text.toString().trim(),
+                confirmPassword = etConfirmPassword.text.toString().trim()
             )
         }
     }
 
     override fun showRegistrationSuccess() {
         Toast.makeText(this, "Registration Successful!", Toast.LENGTH_SHORT).show()
-        finish() // Returns to Login
     }
 
-    override fun showRegistrationError(message: String) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    override fun showRegistrationError(message: String, clearPasswords: Boolean) {
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+
+        if (clearPasswords) {
+            etPassword.text.clear()
+            etConfirmPassword.text.clear()
+            etPassword.requestFocus()
+        }
+    }
+
+    override fun closeScreen() {
+        finish()
+    }
+
+    override fun onDestroy() {
+        presenter.detach()
+        super.onDestroy()
     }
 }

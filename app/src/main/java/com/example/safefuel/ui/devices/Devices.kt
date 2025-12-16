@@ -16,7 +16,7 @@ import com.example.safefuel.ui.notifications.Notifications
 import com.example.safefuel.ui.sensordevice.SensordeviceActivity
 import com.example.safefuel.ui.usage.UsageActivity
 
-class Devices : AppCompatActivity() {
+class Devices : AppCompatActivity(), DevicesContract.View {
 
 
     private val presenter: DevicesContract.Presenter by lazy {
@@ -47,47 +47,71 @@ class Devices : AppCompatActivity() {
 
 
         notifIcon.setOnClickListener {
-            startActivity(Intent(this, Notifications::class.java))
+            presenter.onNotificationsClicked()
         }
         btnDashboard.setOnClickListener {
-            startActivity(Intent(this, DashboardActivity::class.java))
-            overridePendingTransition(0, 0)
+            presenter.onDashboardClicked()
         }
         btnUsage.setOnClickListener {
-            startActivity(Intent(this, UsageActivity::class.java))
-            overridePendingTransition(0, 0)
+            presenter.onUsageClicked()
         }
         btnHistory.setOnClickListener {
-            startActivity(Intent(this, HistoryActivity::class.java))
-            overridePendingTransition(0, 0)
+            presenter.onHistoryClicked()
         }
 
 
-        presenter.loadDevices(
+        presenter.attach(this)
+        presenter.loadDevices()
+    }
 
-            onSuccess = { list ->
-
-                txtEmpty.visibility = View.GONE
-                layout.removeAllViews()
-                list.forEach { name ->
-                    val button = Button(this).apply {
-                        text = name
-                        textSize = 18f
-                        setPadding(16, 16, 16, 16)
-                        setBackgroundColor(getColor(android.R.color.darker_gray))
-                        setOnClickListener {
-                            startActivity(Intent(this@Devices, SensordeviceActivity::class.java))
-                        }
-                    }
-                    layout.addView(button)
+    override fun showDevices(devices: List<String>) {
+        txtEmpty.visibility = View.GONE
+        layout.removeAllViews()
+        devices.forEach { name ->
+            val button = Button(this).apply {
+                text = name
+                textSize = 18f
+                setPadding(16, 16, 16, 16)
+                setBackgroundColor(getColor(android.R.color.darker_gray))
+                setOnClickListener {
+                    presenter.onDeviceClicked(name)
                 }
-            },
-
-            onEmpty = {
-                layout.removeAllViews()
-                layout.addView(txtEmpty.apply { visibility = View.VISIBLE })
             }
-        )
+            layout.addView(button)
+        }
+    }
+
+    override fun showEmptyState() {
+        layout.removeAllViews()
+        layout.addView(txtEmpty.apply { visibility = View.VISIBLE })
+    }
+
+    override fun navigateToDashboard() {
+        startActivity(Intent(this, DashboardActivity::class.java))
+        overridePendingTransition(0, 0)
+    }
+
+    override fun navigateToUsage() {
+        startActivity(Intent(this, UsageActivity::class.java))
+        overridePendingTransition(0, 0)
+    }
+
+    override fun navigateToHistory() {
+        startActivity(Intent(this, HistoryActivity::class.java))
+        overridePendingTransition(0, 0)
+    }
+
+    override fun navigateToNotifications() {
+        startActivity(Intent(this, Notifications::class.java))
+    }
+
+    override fun navigateToSensorDevice() {
+        startActivity(Intent(this, SensordeviceActivity::class.java))
+    }
+
+    override fun onDestroy() {
+        presenter.detach()
+        super.onDestroy()
     }
 
 
