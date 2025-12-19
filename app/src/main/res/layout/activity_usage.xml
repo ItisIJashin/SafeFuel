@@ -106,32 +106,6 @@
             android:gravity="center">
 
             <ImageButton
-                android:id="@+id/btnDashboard"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:background="@android:color/transparent"
-                android:src="@drawable/dashboard"
-                android:contentDescription="Dashboard"
-                android:scaleType="fitCenter"
-                app:tint="#FFFFFF"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Dashboard"
-                android:textSize="12sp"
-                android:textColor="#FFFFFF"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <ImageButton
                 android:id="@+id/btnUsage"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
@@ -147,6 +121,32 @@
                 android:text="Usage"
                 android:textSize="12sp"
                 android:textColor="#6D3B00"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/btnDashboard"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@android:color/transparent"
+                android:src="@drawable/dashboard"
+                android:contentDescription="Dashboard"
+                android:scaleType="fitCenter"
+                app:tint="#FFFFFF"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dashboard"
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
                 android:layout_marginTop="2dp" />
         </LinearLayout>
 
